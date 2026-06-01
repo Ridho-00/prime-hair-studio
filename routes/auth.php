@@ -72,9 +72,13 @@ Route::middleware('auth')->group(function () {
             'otp_expires_at' => now()->addMinutes(5)
         ]);
 
-        \Illuminate\Support\Facades\Mail::to($user->email)->send(new \App\Mail\OtpMail($otp, $user->name));
+        try {
+            \Illuminate\Support\Facades\Mail::to($user->email)->send(new \App\Mail\OtpMail($otp, $user->name));
+        } catch (\Exception $e) {
+            \Illuminate\Support\Facades\Log::error('Gagal kirim ulang OTP: ' . $e->getMessage());
+        }
         
-        return back()->with('status', 'verification-link-sent');
+        return redirect()->route('verification.notice')->with('status', 'verification-link-sent');
     })->middleware('throttle:6,1')->name('verification.send');
 
     // --- DI BAWAH INI ADALAH RUTE BAWAAN BREEZE YANG TADI HILANG ---

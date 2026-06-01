@@ -121,8 +121,15 @@
                 </section>
 
                 <div class="rounded-3xl border border-[#2D2D2D] bg-[#1c1b1b]/80 overflow-hidden shadow-xl shadow-[#0f1d2a]/20 backdrop-blur-xl">
-                    <div class="flex items-center justify-between border-b border-[#2D2D2D] p-6">
-                        <h3 class="text-base font-semibold uppercase tracking-[0.3em] text-[#e5e2e1]">Antrean Janji Temu Hari Ini</h3>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-[#2D2D2D] p-6 gap-4">
+                        <div class="flex items-center gap-4">
+                            <h3 class="text-base font-semibold uppercase tracking-[0.3em] text-[#e5e2e1]">
+                                Antrean: {{ \Carbon\Carbon::parse($filterDate)->locale('id')->translatedFormat('d M Y') }}
+                            </h3>
+                            <form method="GET" action="{{ route('admin.dashboard') }}" class="flex items-center gap-2">
+                                <input type="date" name="date" value="{{ $filterDate }}" onchange="this.form.submit()" class="text-[10px] bg-[#131313] border border-[#414844] text-[#8b938d] rounded py-1.5 px-3 focus:ring-[#e9c349] focus:border-[#e9c349] cursor-pointer" style="color-scheme: dark;">
+                            </form>
+                        </div>
                         <button class="text-[#e9c349] flex items-center gap-2 uppercase tracking-[0.3em] text-[11px] font-semibold">
                             <span class="material-symbols-outlined text-sm">add</span>
                             Tambah Manual

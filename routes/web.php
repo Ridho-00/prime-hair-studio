@@ -382,8 +382,7 @@ Route::middleware(['auth'])->group(function () {
         $appointment = \App\Models\Appointment::with(['barber', 'service', 'user'])->findOrFail($id);
 
         // Keamanan: Cek apakah yang akses ini Admin atau bukan
-        // (Asumsi kolom role admin kamu bernama 'usertype', sesuaikan jika berbeda misal 'role' == 'admin')
-        $isAdmin = Auth::user()->usertype === 'admin'; 
+        $isAdmin = Auth::user()->is_admin == 1; 
 
         // Tolak jika bukan admin DAN bukan pemilik pesanan
         if (!$isAdmin && $appointment->user_id != Auth::id()) {

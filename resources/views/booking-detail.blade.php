@@ -103,15 +103,31 @@
                         <form action="{{ route('booking.review.store', $appointment->id) }}" method="POST">
                             @csrf
                             <div class="mb-5">
+                                <style>
+                                    .star-rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 0.5rem; }
+                                    .star-rating input { display: none; }
+                                    .star-rating label { font-size: 2.5rem; color: #414844; cursor: pointer; transition: color 0.2s; line-height: 1; }
+                                    .star-rating label:hover,
+                                    .star-rating label:hover ~ label { color: #facc15; }
+                                    .star-rating input:checked ~ label { color: #facc15; }
+                                </style>
                                 <label class="block text-sm font-medium text-[#8b938d] mb-2">Pilih Bintang Penilaian</label>
-                                <select name="rating" required class="w-full rounded-3xl border border-[#2D2D2D] bg-[#131313] text-yellow-400 font-bold py-3 px-4 focus:border-[#a5d0b9] focus:ring-[#a5d0b9] shadow-inner">
-                                    <option value="" disabled selected>-- Berikan Bintang --</option>
-                                    <option value="5">★★★★★ - Sangat Puas!</option>
-                                    <option value="4">★★★★☆ - Puas</option>
-                                    <option value="3">★★★☆☆ - Biasa Saja</option>
-                                    <option value="2">★★☆☆☆ - Kurang Puas</option>
-                                    <option value="1">★☆☆☆☆ - Sangat Mengecewakan</option>
-                                </select>
+                                <div class="star-rating bg-[#131313] p-4 rounded-3xl border border-[#2D2D2D] shadow-inner w-full">
+                                    <input type="radio" id="star5" name="rating" value="5" required />
+                                    <label for="star5" title="Sangat Puas!">★</label>
+                                    
+                                    <input type="radio" id="star4" name="rating" value="4" />
+                                    <label for="star4" title="Puas">★</label>
+                                    
+                                    <input type="radio" id="star3" name="rating" value="3" />
+                                    <label for="star3" title="Biasa Saja">★</label>
+                                    
+                                    <input type="radio" id="star2" name="rating" value="2" />
+                                    <label for="star2" title="Kurang Puas">★</label>
+                                    
+                                    <input type="radio" id="star1" name="rating" value="1" />
+                                    <label for="star1" title="Sangat Mengecewakan">★</label>
+                                </div>
                             </div>
                             <div class="mb-5">
                                 <label class="block text-sm font-medium text-[#8b938d] mb-2">Komentar Singkat (Opsional)</label>
